@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10251b"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Yüzük Kardeşliği filminden sonra küçük bir Orta Dünya konseyi."><title>Film Konseyi · İlk Film Sonrası</title><link rel="stylesheet" href="style.css?v=6"><link rel="icon" href="assets/ring.svg" type="image/svg+xml"><script src="council1.js?v=7" defer></script><style>@media(max-width:700px){.topbar{flex-wrap:wrap}.home-link{margin-left:auto}.chapter{max-width:115px}}</style></head>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10251b"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Yüzük Kardeşliği filminden sonra küçük bir Orta Dünya konseyi."><title>Film Konseyi · İlk Film Sonrası</title><link rel="stylesheet" href="style.css?v=6"><link rel="icon" href="assets/ring.svg" type="image/svg+xml"><script src="council1.js?v=8" defer></script><style>@media(max-width:700px){.topbar{flex-wrap:wrap}.home-link{margin-left:auto}.chapter{max-width:115px}}</style><style>.answer[aria-disabled=true]{opacity:.5;cursor:not-allowed}#available-day:invalid{border-color:#e8c487}.day-choice label{color:#f1d5a5}</style></head>
 <body>
 <a class="skip" href="#screen">İçeriğe geç</a>
 <div class="scenery" aria-hidden="true"></div>
@@ -70,14 +70,14 @@
   <div class="responses" role="group" aria-label="Davet yanıtı">
    <div class="day-choice" id="day-choice">
     <label for="available-day">Konsey hangi gün toplansın?</label>
-    <select id="available-day" aria-describedby="date-note"><option value="">Uygun olduğun günü seç</option></select>
-    <p id="date-note" aria-live="polite">Günü seç, ardından kararını WhatsApp’tan yanıtla.</p>
+    <select required id="available-day" aria-describedby="date-note"><option value="">Uygun olduğun günü seç</option></select>
+    <p id="date-note" aria-live="polite">Tarihi seçmeden mesaj açılamaz. Seçiminden sonra kararını WhatsApp’tan ilet.</p>
    </div>
    <a class="answer wa-answer" data-answer="yes" href="#available-day" rel="noopener noreferrer"><span class="wa-copy">Olur, kahve içelim!<small id="wa-hint">Gün seç • WhatsApp’ta hazır yanıt</small></span><span aria-hidden="true">☕</span></a>
    <a class="answer" data-answer="later" href="#available-day" rel="noopener noreferrer">Takvime bakalım <span>◷</span></a>
    <a class="answer" data-answer="no" href="#available-day" rel="noopener noreferrer">Şimdilik pas geçeyim <span>✧</span></a>
   </div>
-  <p class="answer-help">Her karar için seçtiğin tarih mesajda yer alır; WhatsApp’ta kontrol edip kendin gönderebilirsin.</p>
+  <p class="answer-help">Son adım: günü seç ve kararını WhatsApp’ta aç. Hazır mesajı kontrol edip Gönder’e dokun.</p>
   <div id="response" class="response-box" aria-live="polite" hidden><h3 id="response-title"></h3><p id="response-text"></p><button type="button" id="copy-answer" class="secondary">Yanıtı kopyala</button><p class="tiny" id="copy-status">Yanıtın otomatik gönderilmez.</p></div>
   <div class="final-back"><button class="quiet" type="button" data-back="4">Rotaya dön</button></div>
  </section>

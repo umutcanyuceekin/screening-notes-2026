@@ -12,7 +12,7 @@ function getInvitation(){
   }catch{return {};}
 }
 const invitation=getInvitation();
-$(".home-link").href="./"+location.hash;
+$(".home-link").href="./?rev=cinema3"+location.hash;
 const recipient=typeof invitation.n==="string"&&/^\d{10,15}$/.test(invitation.n)?invitation.n:"";
 const secretWord=typeof invitation.s==="string"&&invitation.s.trim()&&invitation.s.length<=64?invitation.s:"Gizli konu";
 const secretQuestion=typeof invitation.q==="string"&&invitation.q.trim()&&invitation.q.length<=100?invitation.q:"Gizli konu neydi?";
@@ -53,10 +53,10 @@ function updateInvite(){
   for(const link of $$("[data-answer]")){
     const valid=recipient&&date;
     link.href=valid?"https://wa.me/"+recipient+"?text="+encodeURIComponent(answers[link.dataset.answer].text):"#available-day";
-    if(valid)link.target="_blank";else link.removeAttribute("target");
+    link.setAttribute("aria-disabled",String(!valid));if(valid)link.target="_blank";else link.removeAttribute("target");
   }
   $("#wa-hint").textContent=!recipient?"Davet bağlantısı eksik":date?"WhatsApp’ta yanıtla • mesaj hazır":"Gün seç • WhatsApp’ta hazır yanıt";
-  $("#date-note").textContent=!recipient?"Daveti gönderen kişiden tam bağlantıyı iste.":date?"Seçilen tarih: "+date+" · Her karar için ayrı mesaj hazırlanır.":"Günü seç, ardından kararını WhatsApp’tan yanıtla.";
+  $("#date-note").textContent=!recipient?"Daveti gönderen kişiden tam bağlantıyı iste.":date?"Seçilen tarih: "+date+" · Her karar için ayrı mesaj hazırlanır.":"Tarih seçilmeden mesaj açılamaz. Tarihi işaretleyip kararını seç.";
   if(state.answer&&!$("#response").hidden&&date)$("#response-text").textContent=answers[state.answer].text;
 }
 dayInput.addEventListener("change",()=>{state.day=dayInput.value||null;updateInvite();});
@@ -77,7 +77,7 @@ $$("[data-topic]").forEach(btn=>btn.addEventListener("click",()=>{const topic=bt
 const toneReplies={"Dostça atışma":"Anlaştık. Kazananı konsey seçsin; kaybeden kahvesini yudumlar.","Derin teoriler":"İddialı seçim. Gözden kaçırdığım detayları duymak isterim.","Bol kahkaha":"Güzel. Filmi ciddiye alalım, kendimizi o kadar değil."};
 const routeReplies={"Sakin bir köşe":"Kahve iyi bir bahane, sohbet asıl mesele. Mekân konusunda rahat ol.","Kahve yanında tatlı":"Pippin haklı çıktı. Tatlıyı da konsey gündemine ekliyoruz.","Sürpriz":"Güvenin takdire şayan. Gerisini ben düşünürüm."};
 for(const key of ["tone","route"]){const notes=key==="tone"?toneReplies:routeReplies;$$("[data-"+key+"]").forEach(btn=>btn.addEventListener("click",()=>{state[key]=state[key]===btn.dataset[key]?null:btn.dataset[key];$$("[data-"+key+"]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset[key]===state[key])));$("#"+key+"-reply").textContent=state[key]?notes[state[key]]:key==="tone"?"Bir usul seçebilirsin. Benim için iyi sohbet zaten yeterince iddialı.":"Mekânı düşünmek benim işim. Tercihin son davette görünecek; yanıtın yine tamamen sana ait."; }));}
-$$("[data-answer]").forEach(btn=>btn.addEventListener("click",event=>{if(!recipient){event.preventDefault();$("#date-note").textContent="Daveti gönderen kişiden tam bağlantıyı iste.";return;}if(!state.day){event.preventDefault();$("#date-note").textContent="Önce sana uygun günü seçelim.";dayInput.focus();dayInput.scrollIntoView({block:"center",behavior:"smooth"});return;}state.answer=btn.dataset.answer;$$("[data-answer]").forEach(x=>{x.classList.toggle("selected",x===btn);if(x.tagName==="BUTTON")x.setAttribute("aria-pressed",String(x===btn));});$("#response").hidden=false;$("#response-title").textContent=answers[state.answer].title;$("#response-text").textContent=answers[state.answer].text;$("#copy-status").textContent="WhatsApp’ta mesajı kontrol edip Gönder’e basabilirsin.";}));
+$$("[data-answer]").forEach(btn=>btn.addEventListener("click",event=>{if(!recipient){event.preventDefault();$("#date-note").textContent="Daveti gönderen kişiden tam bağlantıyı iste.";return;}if(!state.day){event.preventDefault();$("#date-note").textContent="Konseyin tarih hanesi boş kalmasın; önce bir gün seçelim. :)";dayInput.focus();dayInput.scrollIntoView({block:"center",behavior:"smooth"});return;}state.answer=btn.dataset.answer;$$("[data-answer]").forEach(x=>{x.classList.toggle("selected",x===btn);if(x.tagName==="BUTTON")x.setAttribute("aria-pressed",String(x===btn));});$("#response").hidden=false;$("#response-title").textContent=answers[state.answer].title;$("#response-text").textContent=answers[state.answer].text;$("#copy-status").textContent="WhatsApp’ta mesajı kontrol edip Gönder’e basabilirsin.";}));
 $("#copy-answer").addEventListener("click",async()=>{if(!state.answer)return;try{await navigator.clipboard.writeText(answers[state.answer].text);$("#copy-status").textContent="Yanıt kopyalandı. İstersen mesaj olarak gönderebilirsin.";}catch{$("#copy-status").textContent="Kopyalama izinli değil. Yukarıdaki metni seçip kopyalayabilirsin.";}})
 $("#ring").addEventListener("click",()=>{$("#ring").classList.toggle("lit");$("#ring-note").textContent=$("#ring").classList.contains("lit")?secretQuestion+" Konseyin en gizli maddesi bulundu. 😄":"Küçük bir Orta Dünya görevi · Yaklaşık 2 dakika";});
 $("#restart").addEventListener("click",()=>{state.character=null;state.topics=[];state.tone=null;state.route=null;state.day=null;state.answer=null;dayInput.value="";updateInvite();$("#tone-reply").textContent="Bir usul seçebilirsin. Benim için iyi sohbet zaten yeterince iddialı.";$("#route-reply").textContent="Mekânı düşünmek benim işim. Tercihin son davette görünecek; yanıtın yine tamamen sana ait.";$$("[aria-pressed]").forEach(btn=>btn.setAttribute("aria-pressed","false"));$$("[data-answer]").forEach(btn=>btn.classList.remove("selected"));$("#char-next").disabled=true;$("#response").hidden=true;$("#secret-meme").hidden=true;$("#ring").classList.remove("lit");$("#ring-note").textContent="Küçük bir Orta Dünya görevi · Yaklaşık 2 dakika";$("#char-reply").textContent="Doğru cevap yok. Ama iyi bir karşı argümanı her zaman takdir ederim.";show(0);});
