@@ -12,7 +12,7 @@ function getInvitation(){
   }catch{return {};}
 }
 const invitation=getInvitation();
-$(".home-link").href="./?rev=cinema3"+location.hash;
+$(".home-link").href="./?rev=dawn4"+location.hash;
 const recipient=typeof invitation.n==="string"&&/^\d{10,15}$/.test(invitation.n)?invitation.n:"";
 const secretWord=typeof invitation.s==="string"&&invitation.s.trim()&&invitation.s.length<=64?invitation.s:"Gizli konu";
 const secretQuestion=typeof invitation.q==="string"&&invitation.q.trim()&&invitation.q.length<=100?invitation.q:"Gizli konu neydi?";
